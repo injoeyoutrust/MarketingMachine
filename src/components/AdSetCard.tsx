@@ -3,6 +3,7 @@
 import { FRAMEWORKS, scriptBeats } from "@/lib/scriptFrameworks";
 import { useState } from "react";
 import { CopyField } from "@/components/CopyField";
+import { TeleprompterButton } from "@/components/Teleprompter";
 import { EmotionBadge } from "@/components/Card";
 import type { AdSet } from "@/lib/types";
 import type { FieldEditFn } from "@/components/ResultsTabs";
@@ -109,9 +110,12 @@ export function AdSetCard({
           </div>
 
           <div className="border-t border-neutral-200 bg-neutral-50 px-5 py-3 dark:border-neutral-800 dark:bg-neutral-950/50">
-            <p className="mb-1 text-[0.7rem] font-semibold uppercase tracking-wide text-neutral-400 dark:text-neutral-500">
-              {FRAMEWORKS[ad.scriptFramework ?? "hmspc"].name} ({FRAMEWORKS[ad.scriptFramework ?? "hmspc"].runtime})
-            </p>
+            <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[0.7rem] font-semibold uppercase tracking-wide text-neutral-400 dark:text-neutral-500">
+                {FRAMEWORKS[ad.scriptFramework ?? "hmspc"].name} ({FRAMEWORKS[ad.scriptFramework ?? "hmspc"].runtime})
+              </p>
+              <TeleprompterButton title={`${ad.angle} · video script`} sections={beats.map((b) => ({ label: b.label, text: b.value }))} />
+            </div>
             {beats.map((b) => (
               <CopyField
                 key={b.label}
