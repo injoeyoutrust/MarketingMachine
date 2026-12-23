@@ -142,12 +142,17 @@ export function Teleprompter({
     if (!playing) return;
     let frame = 0;
     let last = performance.now();
+    // Where the loop last left the scroll. If it's somewhere else now, you
+    // scrolled by hand, so carry on from there instead of jumping back.
+    let lastSet = viewRef.current?.scrollTop ?? 0;
     const tick = (now: number) => {
       const view = viewRef.current;
       if (!view) return;
+      if (Math.abs(view.scrollTop - lastSet) > 1) posRef.current = view.scrollTop;
       posRef.current += speedRef.current * (Math.min(now - last, 100) / 1000);
       last = now;
       view.scrollTop = posRef.current;
+      lastSet = view.scrollTop;
       if (view.scrollTop + view.clientHeight >= view.scrollHeight - 2) {
         setPlaying(false);
         return;
@@ -225,11 +230,6 @@ export function Teleprompter({
     return () => window.removeEventListener("keydown", onKey);
   }, [toggle, changeSpeed, changeSize, speed, size, restart, toggleMirror, toggleFullscreen, close]);
 
-  // If you scroll by hand while it's running, carry on from where you scrolled to.
-  function syncPosition() {
-    if (playing) setTimeout(() => (posRef.current = viewRef.current?.scrollTop ?? posRef.current), 50);
-  }
-
   if (!mounted) return null;
 
   const btn = "rounded-lg border border-neutral-600 bg-neutral-800 px-3 py-2 text-sm text-neutral-100 hover:border-orange-400";
@@ -252,8 +252,6 @@ export function Teleprompter({
       <div className="relative flex-1 overflow-hidden">
         <div
           ref={viewRef}
-          onWheel={syncPosition}
-          onTouchEnd={syncPosition}
           onClick={toggle}
           className="h-full cursor-pointer overflow-y-auto"
         >
