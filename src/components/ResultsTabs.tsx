@@ -6,6 +6,7 @@ import { TAB_LABELS } from "@/lib/types";
 import { Card } from "@/components/Card";
 import { CopyField, CopyListField } from "@/components/CopyField";
 import { AdSetCard } from "@/components/AdSetCard";
+import { TeleprompterButton } from "@/components/Teleprompter";
 
 const TAB_ORDER: TabKey[] = [
   "extraction",
@@ -294,7 +295,10 @@ export function ResultsTabs({
         )}
 
         {active === "thankYou" && (
-          <Card title="Thank-you page">
+          <Card
+            title="Thank-you page"
+            badge={<TeleprompterButton title="Thank-you page · video script" sections={[{ text: kit.thankYou.videoScript }]} />}
+          >
             <CopyField
               label="Headline"
               value={kit.thankYou.headline}
@@ -341,7 +345,15 @@ export function ResultsTabs({
         )}
 
         {active === "vsl" && (
-          <Card title="Video sales letter (4-6 min)">
+          <Card
+            title="Video sales letter (4-6 min)"
+            badge={
+              <TeleprompterButton
+                title="Video sales letter"
+                sections={kit.vsl.sections.map((sec) => ({ label: `${sec.timestamp} — ${sec.name}`, text: sec.script }))}
+              />
+            }
+          >
             {kit.vsl.sections.map((s, i) => (
               <CopyField
                 key={i}

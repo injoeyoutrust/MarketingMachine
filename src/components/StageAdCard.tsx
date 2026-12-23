@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { CopyField } from "@/components/CopyField";
+import { TeleprompterButton } from "@/components/Teleprompter";
 import { PictureAds, type PictureOwner } from "@/components/PictureAds";
 import { AdLandingPrompts, ImagePrompts, VideoPrompts } from "@/components/ProductionPrompts";
 import { angleColor } from "@/lib/angleColors";
@@ -231,7 +232,10 @@ export function LevelCard({
               <div key={i} className={`mb-5 border-l-4 pl-3 last:mb-0 ${angleColor(set.angle).border}`}>
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span className={`inline-block rounded-full px-2 py-0.5 text-[0.7rem] font-medium ${angleColor(set.angle).badge}`}>{set.angle}</span>
-                  <CopyAllButton label="Copy full script" text={scriptText(set)} />
+                  <div className="flex flex-wrap gap-2">
+                    <TeleprompterButton title={`${set.angle} · video script`} sections={scriptBeats(set.videoScript, set.scriptFramework).map((b) => ({ label: b.label, text: b.value }))} />
+                    <CopyAllButton label="Copy full script" text={scriptText(set)} />
+                  </div>
                 </div>
                 {scriptBeats(set.videoScript, set.scriptFramework).map((beat) => (
                   <CopyField key={beat.key} label={beat.label} value={beat.value} accent={angleColor(set.angle).dot} path={save && `adSets.${srcIndex(i)}.videoScript.${beat.key}`} onSave={save} />
